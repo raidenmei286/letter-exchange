@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Letter Exchange — buy letters, sell words</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ======================= START / HOW TO PLAY ======================= -->
+  <section id="screen-start" class="screen">
+    <header class="masthead">
+      <div class="ticker-tape"><span>BREAKING: LETTERS ARE MONEY +++ Q DOWN 50% +++ S SOARS +++ A VOWEL SHORTAGE LOOMS +++</span></div>
+      <h1>THE LETTER<br>EXCHANGE</h1>
+      <p class="tagline">Buy letters low. Spell words. Sell them high.</p>
+    </header>
+
+    <div class="start-grid">
+      <div class="owl-card">
+        <!-- Professor Hoot, rival trader of the Exchange -->
+        <svg id="owl-svg" viewBox="0 0 200 210" role="img" aria-label="Professor Hoot the owl">
+          <ellipse cx="100" cy="128" rx="62" ry="66" fill="#7a4a21"/>
+          <ellipse cx="100" cy="140" rx="42" ry="48" fill="#d9a45b"/>
+          <path d="M42 96 Q20 130 40 168 Q52 150 50 118 Z" fill="#5d3717"/>
+          <path d="M158 96 Q180 130 160 168 Q148 150 150 118 Z" fill="#5d3717"/>
+          <path d="M62 178 q10 10 22 2 M116 180 q10 8 22 -2" stroke="#3c2410" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="76" cy="102" r="21" fill="#f7f0dc"/>
+          <circle cx="124" cy="102" r="21" fill="#f7f0dc"/>
+          <circle cx="78" cy="104" r="9" fill="#241305"/>
+          <circle cx="122" cy="104" r="9" fill="#241305"/>
+          <circle cx="81" cy="101" r="3" fill="#fff"/>
+          <circle cx="125" cy="101" r="3" fill="#fff"/>
+          <circle cx="124" cy="102" r="26" fill="none" stroke="#e0a526" stroke-width="4"/>
+          <path d="M148 116 q14 16 6 34" stroke="#e0a526" stroke-width="3" fill="none"/>
+          <path d="M100 116 l-8 8 q8 7 16 0 Z" fill="#e0a526"/>
+          <path d="M58 62 q42 -26 84 0 l-6 -16 q-36 -18 -72 0 Z" fill="#4a2c12"/>
+          <rect x="66" y="8" width="68" height="34" rx="4" fill="#1d1d24"/>
+          <rect x="58" y="38" width="84" height="8" rx="4" fill="#1d1d24"/>
+          <rect x="66" y="30" width="68" height="6" fill="#b3202c"/>
+          <path d="M100 176 l-20 -10 v20 Z M100 176 l20 -10 v20 Z" fill="#b3202c"/>
+          <circle cx="100" cy="176" r="6" fill="#8f1a23"/>
+        </svg>
+        <p class="owl-name">PROFESSOR HOOT</p>
+        <p class="owl-line">"I have traded letters for ninety years. Beat my purse, if you can."</p>
+      </div>
+
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Letters are money.</b> Every letter A–Z has a <b>price</b> that rises and falls all day — and a fixed <b>face value</b> (E = 1¢, Q = 10¢) printed in its corner.</li>
+          <li><b>Buy letters</b> by clicking the price board (or typing). Each letter you take is charged at today's price.</li>
+          <li><b>Sell a word</b> of 3+ letters: the Exchange pays the word's <b>face value</b>, plus 25% for every letter past three. Words of 8+ letters pay a <b>25¢ jackpot</b>.</li>
+          <li><b>The twist:</b> profit is the gap. Buy Q when it crashes, sell QUARTZ at full face. After every sale the letters you sold get pricier — and watch the morning <b>market news</b>: vowel shortages and consonant gluts move every price.</li>
+          <li><b>Five trading days</b>, six sales a day. Finish each day ahead of Professor Hoot's purse target — and end Day 5 richer than the Owl.</li>
+        </ol>
+        <p class="controls-line">CONTROLS: click letter tiles or type A–Z · ENTER sells · BACKSPACE returns a letter · ESC clears the rack</p>
+        <button id="btn-start" class="big-btn">START TRADING</button>
+        <p id="best-line" class="best-line"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PLAY ============================ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="play-top">
+      <div class="stat"><label>DAY</label><strong id="stat-day">1 / 5</strong></div>
+      <div class="stat"><label>YOUR PURSE</label><strong id="stat-purse">60¢</strong></div>
+      <div class="stat"><label>BEAT THE OWL</label><strong id="stat-target">120¢</strong></div>
+      <div class="stat"><label>SALES LEFT</label><strong id="stat-trades">6</strong></div>
+      <div id="owl-mini">
+        <span id="owl-face"><svg viewBox="0 0 200 210" aria-hidden="true"><ellipse cx="100" cy="128" rx="62" ry="66" fill="#7a4a21"/><ellipse cx="100" cy="140" rx="42" ry="48" fill="#d9a45b"/><circle cx="76" cy="102" r="21" fill="#f7f0dc"/><circle cx="124" cy="102" r="21" fill="#f7f0dc"/><circle cx="78" cy="104" r="9" fill="#241305"/><circle cx="122" cy="104" r="9" fill="#241305"/><circle cx="124" cy="102" r="26" fill="none" stroke="#e0a526" stroke-width="5"/><path d="M100 116 l-8 8 q8 7 16 0 Z" fill="#e0a526"/><rect x="66" y="8" width="68" height="34" rx="4" fill="#1d1d24"/><rect x="58" y="38" width="84" height="8" rx="4" fill="#1d1d24"/><rect x="66" y="30" width="68" height="6" fill="#b3202c"/><path d="M100 176 l-20 -10 v20 Z M100 176 l20 -10 v20 Z" fill="#b3202c"/><circle cx="100" cy="176" r="6" fill="#8f1a23"/></svg></span>
+        <p id="owl-says">The market is open!</p>
+      </div>
+    </header>
+
+    <div id="news-banner"><span class="news-tag">MARKET NEWS</span> <span id="news-text"></span></div>
+
+    <main class="play-grid">
+      <div id="board-wrap">
+        <h3>THE PRICE BOARD <span class="board-note">price today · face value in the corner</span></h3>
+        <div id="board"></div>
+      </div>
+      <aside id="rack-wrap">
+        <h3>YOUR RACK</h3>
+        <div id="rack"></div>
+        <div id="word-preview">
+          <div><label>WORD</label><strong id="pv-word">—</strong></div>
+          <div><label>SELLS FOR</label><strong id="pv-value">0¢</strong></div>
+          <div><label>YOU PAID</label><strong id="pv-cost">0¢</strong></div>
+          <div><label>PROFIT</label><strong id="pv-profit">0¢</strong></div>
+        </div>
+        <p id="rack-msg" class="rack-msg"></p>
+        <div class="rack-btns">
+          <button id="btn-sell" class="big-btn">SELL WORD ⏎</button>
+          <button id="btn-clear" class="ghost-btn">Clear rack</button>
+        </div>
+        <button id="btn-close-day" class="ghost-btn hidden">Ring the closing bell ▸</button>
+      </aside>
+    </main>
+
+    <footer id="ticker"><span id="ticker-text">The Exchange is open. Letters are money.</span></footer>
+  </section>
+
+  <!-- ============================= END ============================= -->
+  <section id="screen-end" class="screen hidden">
+    <h1 id="end-title">THE MARKET CLOSES</h1>
+    <p id="end-verdict" class="tagline"></p>
+    <div class="end-grid">
+      <div class="end-card">
+        <label>FINAL PURSE</label>
+        <strong id="end-purse">0¢</strong>
+        <label class="rank-label">YOUR EXCHANGE RANK</label>
+        <p id="end-rank"></p>
+        <label class="rank-label">BEST SALE</label>
+        <p id="end-best"></p>
+      </div>
+      <div class="end-card">
+        <h3>THE WEEK'S LEDGER</h3>
+        <table id="ledger"></table>
+      </div>
+    </div>
+    <button id="btn-again" class="big-btn">TRADE AGAIN</button>
+  </section>
+
+</div>
+<div id="confetti"></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
